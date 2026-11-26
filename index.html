@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- [DEMO LAYER] Title prefix marks the tab, bookmark and any link preview. -->
+  <title>[DEMO] Direction Physiotherapy — Mildura Physiotherapist</title>
+  <meta name="description" content="Direction Physiotherapy in Mildura VIC — physiotherapy for acute and chronic conditions, sporting, musculoskeletal and spinal injuries, and pre and post-surgical rehabilitation. WorkCover, DVA, TAC, Medicare (EPC) and private patients.">
+
+  <!-- [DEMO LAYER] Keeps the preview out of search results. Deliberately not
+       paired with a robots.txt Disallow: a blocked crawler can never read this
+       tag, so the URL could still be indexed from inbound links. -->
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+
+  <!-- Matching inline SVG favicon (white ground, deep charcoal frame, green directional arrow) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%2318201B' stroke-width='2'/%3E%3Cpath d='M42 18 C32 10 14 11 10 24 C7 35 13 44 26 44 L44 44 L44 51 L56 41 L44 31 L44 38 L26 38 C17 38 14 32 16 25 C19 16 32 15 42 18 Z' fill='%232A8C4A'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Source Serif 4 (headings) and IBM Plex Sans (body, navigation, tabular metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS — STRICT 3-COLOUR PALETTE (WHITE, CHARCOAL INK, GREEN ACCENT)
+       No gradients, no drop shadows, square/2px max corners, 1px editorial rules.
+       ========================================================================== */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F7FAF7;
+      --ink-primary: #18201B;
+      --ink-secondary: #4D5952;
+      --green-accent: #2A8C4A;
+      --green-interactive: #1D6F38;
+      --green-tint: #EDF7F0;
+
+      --border-rule: 1px solid #18201B;
+      --border-subtle: 1px solid #CBD6CE;
+      --border-green: 1px solid #2A8C4A;
+      --radius-max: 2px;
+
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --container-max: 1200px;
+      --gutter: clamp(1rem, 3vw, 2rem);
+      --space-section: clamp(3.5rem, 7vw, 6rem);
+    }
+
+    /* ==========================================================================
+       BASE RESET & ACCESSIBILITY FOUNDATIONS
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: var(--font-serif);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--green-interactive);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* WCAG AA Keyboard Focus States */
+    :focus-visible {
+      outline: 2px solid var(--green-interactive);
+      outline-offset: 2px;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--green-interactive);
+      color: var(--bg-page);
+      padding: 0.75rem 1.25rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 0.75rem;
+      top: 0.75rem;
+    }
+
+    /* Screen-reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ==========================================================================
+       BUTTONS & INTERACTIVE CONTROLS (44px+ TAP TARGETS, SQUARE 0-2px CORNERS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.6875rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: var(--radius-max);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--green-interactive);
+      color: var(--bg-page);
+      border: 1px solid var(--green-interactive);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: var(--bg-page);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: var(--border-rule);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--green-tint);
+      border-color: var(--green-interactive);
+      color: var(--green-interactive);
+    }
+
+    .btn-utility {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      min-height: 44px;
+      padding: 0.375rem 0.75rem;
+      background-color: transparent;
+      color: var(--ink-secondary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-max);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-utility:hover {
+      background-color: var(--green-tint);
+      color: var(--green-interactive);
+      border-color: var(--green-accent);
+    }
+
+    .btn-utility[aria-pressed="true"] {
+      background-color: var(--green-tint);
+      color: var(--green-interactive);
+      border-color: var(--green-interactive);
+    }
+
+    .btn-hairline-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.375rem 0.75rem;
+      background-color: var(--bg-page);
+      color: var(--green-interactive);
+      border: var(--border-subtle);
+      border-radius: var(--radius-max);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-hairline-sm:hover {
+      background-color: var(--green-tint);
+      border-color: var(--green-interactive);
+      color: var(--green-interactive);
+    }
+
+    /* ==========================================================================
+       A) TOP UTILITY BAR
+       ========================================================================== */
+    .utility-bar {
+      background-color: var(--bg-surface);
+      border-bottom: var(--border-subtle);
+      font-size: 0.8125rem;
+    }
+
+    .utility-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      min-height: 44px;
+      padding-block: 0.25rem;
+    }
+
+    .utility-domain {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .utility-marker {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--green-accent);
+      flex-shrink: 0;
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .utility-divider {
+      width: 1px;
+      height: 16px;
+      background-color: #CBD6CE;
+      margin-inline: 0.25rem;
+    }
+
+    .edit-banner {
+      display: none;
+      background-color: var(--green-tint);
+      border-bottom: 1px solid var(--green-accent);
+      padding-block: 0.625rem;
+      font-size: 0.875rem;
+      color: var(--ink-primary);
+    }
+
+    body.is-editing .edit-banner {
+      display: block;
+    }
+
+    .edit-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .booking-url-control {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .booking-url-control label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .booking-url-control input {
+      min-height: 36px;
+      width: min(260px, 100%);
+      padding: 0.375rem 0.625rem;
+      border: 1px solid var(--green-interactive);
+      border-radius: var(--radius-max);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+    }
+
+    /* Editable slot indicators when Edit Mode is active */
+    body.is-editing [data-editable] {
+      background-color: var(--green-tint);
+      outline: 1px dashed var(--green-accent);
+      outline-offset: 2px;
+      cursor: text;
+    }
+
+    body.is-editing [data-editable]:focus {
+      outline: 2px solid var(--green-interactive);
+      background-color: var(--bg-page);
+    }
+
+    /* ==========================================================================
+       B) STICKY MINIMAL HEADER
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-page);
+      border-bottom: var(--border-rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+      padding-block: 0.625rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-svg {
+      height: 36px;
+      width: auto;
+    }
+
+    .brand-logo-img {
+      max-height: 44px;
+      max-width: 240px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .primary-nav {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      border-bottom: 2px solid transparent;
+      padding-block: 0.25rem;
+    }
+
+    .nav-link:hover {
+      color: var(--green-interactive);
+      border-bottom-color: var(--green-accent);
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: var(--border-rule);
+      border-radius: var(--radius-max);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--green-tint);
+      border-color: var(--green-interactive);
+      color: var(--green-interactive);
+    }
+
+    /* Mobile navigation drawer */
+    .mobile-nav {
+      display: none;
+      background-color: var(--bg-page);
+      border-bottom: var(--border-rule);
+    }
+
+    .mobile-nav.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0.75rem 0 1.25rem;
+    }
+
+    .mobile-nav-list li {
+      border-bottom: var(--border-subtle);
+    }
+
+    .mobile-nav-list li:last-child {
+      border-bottom: none;
+      padding-top: 1rem;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      color: var(--ink-primary);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .mobile-nav-link:hover {
+      color: var(--green-interactive);
+    }
+
+    /* ==========================================================================
+       SECTION STRUCTURE & EDITORIAL LABELS
+       ========================================================================== */
+    .section-block {
+      padding-block: var(--space-section);
+      border-bottom: var(--border-rule);
+    }
+
+    .section-block:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: var(--border-rule);
+      margin-bottom: 2.5rem;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-interactive);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background-color: var(--green-accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.875rem, 3.2vw, 2.625rem);
+    }
+
+    /* ==========================================================================
+       C) HERO — ASYMMETRIC 12-COLUMN EDITORIAL GRID
+       ========================================================================== */
+    .hero-section {
+      padding-block: clamp(2.5rem, 5.5vw, 4.75rem) var(--space-section);
+      border-bottom: var(--border-rule);
+      background-color: var(--bg-page);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .hero-rule-accent {
+      width: 48px;
+      height: 2px;
+      background-color: var(--green-accent);
+    }
+
+    .hero-heading {
+      font-size: clamp(2.375rem, 5.2vw, 4rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+    }
+
+    .hero-intro {
+      font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.875rem;
+      padding-top: 0.25rem;
+    }
+
+    /* Compact factual strip — strictly unfabricated placeholders */
+    .facts-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: var(--border-rule);
+      border-bottom: var(--border-subtle);
+      margin-top: 1rem;
+    }
+
+    .fact-cell {
+      padding-block: 1rem;
+      border-bottom: var(--border-subtle);
+    }
+
+    .fact-cell:last-child {
+      border-bottom: none;
+    }
+
+    .fact-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-interactive);
+      margin-bottom: 0.25rem;
+    }
+
+    .fact-value {
+      font-size: 0.9375rem;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    /* Architectural Photo Mounts (Hero 4:5 and About 3:4) */
+    .photo-mount {
+      border: var(--border-rule);
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-max);
+      overflow: hidden;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      overflow: hidden;
+    }
+
+    .photo-frame--hero {
+      aspect-ratio: 4 / 5;
+    }
+
+    .photo-frame--about {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Crisp architectural hairline corner ticks */
+    .photo-frame::before,
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+    }
+
+    .photo-frame::before {
+      top: 12px;
+      left: 12px;
+      border-top: 1px solid var(--green-accent);
+      border-left: 1px solid var(--green-accent);
+    }
+
+    .photo-frame::after {
+      bottom: 12px;
+      right: 12px;
+      border-bottom: 1px solid var(--green-accent);
+      border-right: 1px solid var(--green-accent);
+    }
+
+    .photo-frame.has-image {
+      padding: 0;
+    }
+
+    .photo-frame.has-image::before,
+    .photo-frame.has-image::after {
+      display: none;
+    }
+
+    .photo-preview-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-frame.has-image .photo-preview-img {
+      display: block;
+    }
+
+    .photo-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.875rem;
+      max-width: 28ch;
+    }
+
+    .photo-frame.has-image .photo-placeholder {
+      display: none;
+    }
+
+    .photo-ratio-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-interactive);
+      border: 1px solid var(--green-accent);
+      padding: 0.25rem 0.5rem;
+      background-color: var(--bg-page);
+    }
+
+    .photo-placeholder-text {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .photo-mount-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.625rem 0.875rem;
+      border-top: var(--border-rule);
+      background-color: var(--bg-page);
+    }
+
+    .photo-mount-caption {
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    .photo-mount-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       D) SERVICES — RULED 2-COLUMN EDITORIAL LEDGER
+       ========================================================================== */
+    .services-ledger {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: var(--border-rule);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 3.25rem 1fr;
+      gap: 0.75rem 1rem;
+      padding-block: 1.5rem;
+      border-bottom: var(--border-subtle);
+      align-items: start;
+      transition: background-color 0.15s ease;
+    }
+
+    .service-row:hover {
+      background-color: var(--bg-surface);
+    }
+
+    .service-index {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--green-interactive);
+      padding-top: 0.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .service-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .service-head-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .service-name {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .service-desc {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .service-remove-btn {
+      display: none;
+      flex-shrink: 0;
+    }
+
+    body.is-editing .service-remove-btn {
+      display: inline-flex;
+    }
+
+    .services-edit-footer {
+      display: none;
+      padding-top: 1.5rem;
+    }
+
+    body.is-editing .services-edit-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* ==========================================================================
+       E) ABOUT — ASYMMETRIC 2-COLUMN LAYOUT
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      border-top: var(--border-rule);
+      padding-top: 1.75rem;
+    }
+
+    .about-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    .about-body {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    /* ==========================================================================
+       F) CONTACT & BOOKING — CLEAN 2-COLUMN RULED LAYOUT
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: var(--border-rule);
+      margin-bottom: 2rem;
+    }
+
+    .details-table tr {
+      border-bottom: var(--border-subtle);
+    }
+
+    .details-table th,
+    .details-table td {
+      padding-block: 1rem;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .details-table th {
+      width: 6.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-interactive);
+      padding-right: 1rem;
+    }
+
+    .details-table td {
+      font-size: 0.9375rem;
+      color: var(--ink-primary);
+    }
+
+    .details-table td.copy-cell {
+      width: 5.5rem;
+      text-align: right;
+      padding-left: 0.75rem;
+    }
+
+    .booking-panel {
+      background-color: var(--bg-surface);
+      border: var(--border-rule);
+      border-left: 3px solid var(--green-accent);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .booking-panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--ink-primary);
+    }
+
+    .booking-panel-note {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Enquiry Form */
+    .enquiry-panel {
+      border-top: var(--border-rule);
+      padding-top: 1.5rem;
+    }
+
+    .enquiry-heading {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.6875rem 0.875rem;
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      border: 1px solid #8A968E;
+      border-radius: var(--radius-max);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .form-textarea {
+      min-height: 132px;
+      resize: vertical;
+    }
+
+    .form-input:hover,
+    .form-textarea:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: 2px solid var(--green-interactive);
+      outline-offset: 0;
+      border-color: var(--green-interactive);
+      background-color: var(--bg-page);
+    }
+
+    .form-input[aria-invalid="true"],
+    .form-textarea[aria-invalid="true"] {
+      border-color: var(--ink-primary);
+      border-left: 3px solid var(--ink-primary);
+      background-color: var(--bg-surface);
+    }
+
+    .field-error {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink-primary);
+      min-height: 1.2em;
+    }
+
+    .form-status {
+      display: none;
+      padding: 1.125rem 1.25rem;
+      background-color: var(--green-tint);
+      border: 1px solid var(--green-accent);
+      border-left: 3px solid var(--green-interactive);
+      border-radius: var(--radius-max);
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .form-status-title {
+      font-weight: 600;
+      color: var(--green-interactive);
+      margin-bottom: 0.25rem;
+    }
+
+    /* ==========================================================================
+       G) MINIMAL FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-page);
+      border-top: var(--border-rule);
+      padding-block: 2.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: var(--border-subtle);
+    }
+
+    .footer-logo-svg {
+      height: 30px;
+      width: auto;
+    }
+
+    .footer-logo-img {
+      max-height: 36px;
+      max-width: 210px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .footer-meta-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .footer-domain {
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .footer-download-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--green-interactive);
+      font-weight: 500;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .footer-download-link:hover {
+      color: var(--ink-primary);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE-FIRST -> TABLET -> DESKTOP)
+       ========================================================================== */
+    @media (min-width: 768px) {
+      .primary-nav {
+        display: flex;
+      }
+
+      .menu-toggle,
+      .mobile-nav {
+        display: none !important;
+      }
+
+      .facts-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .fact-cell {
+        padding: 1rem 1.25rem 1rem 0;
+        border-bottom: none;
+        border-right: var(--border-subtle);
+      }
+
+      .fact-cell:not(:first-child) {
+        padding-left: 1.25rem;
+      }
+
+      .fact-cell:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+
+      .services-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-row {
+        padding: 1.75rem 1.75rem 1.75rem 0;
+      }
+
+      .service-row:nth-child(odd) {
+        border-right: var(--border-subtle);
+      }
+
+      .service-row:nth-child(even) {
+        padding-left: 1.75rem;
+        padding-right: 0;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3.5rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: 4rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      /* Asymmetric 12-column editorial hero grid */
+      .hero-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 2.5rem;
+      }
+
+      .hero-content {
+        grid-column: 1 / span 7;
+        padding-right: 1.5rem;
+      }
+
+      .hero-media {
+        grid-column: 8 / span 5;
+      }
+
+      .section-header-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        align-items: end;
+      }
+
+      .section-header-main {
+        grid-column: 1 / span 7;
+      }
+    }
+    /* ==========================================================================
+       [DEMO LAYER 1/4] — PREVIEW WATERMARK (SCREEN)
+       --------------------------------------------------------------------------
+       This page is a design demonstration prepared for Direction Physiotherapy.
+       It is not a live site. To publish a production build, search for
+       "[DEMO LAYER" and remove all four blocks, then drop the robots meta tag
+       and the "[DEMO]" title prefix.
+       ========================================================================== */
+
+    /* Supplied logo artwork replaces the vector approximation and the build
+       controls that let a visitor swap it. */
+    #header-svg-logo,
+    #footer-svg-logo,
+    .utility-bar,
+    .edit-banner,
+    .service-remove-btn,
+    .services-edit-footer,
+    .photo-mount-controls,
+    #download-svg-btn,
+    .footer-download-link {
+      display: none !important;
+    }
+
+    .brand-logo-img,
+    .footer-logo-img {
+      display: block;
+      width: 240px;
+      height: auto;
+    }
+
+    .demo-banner {
+      background-color: var(--green-accent);
+      color: #FFFFFF;
+      border-bottom: 1px solid var(--ink-primary);
+    }
+
+    .demo-banner-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.9rem;
+      padding: 0.5rem var(--gutter);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    .demo-banner-tag {
+      display: inline-block;
+      padding: 0.1rem 0.5rem 0.15rem;
+      border: 1px solid #FFFFFF;
+      border-radius: var(--radius-max);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .demo-banner-text { font-weight: 500; }
+    .demo-banner-sub { font-weight: 400; opacity: 0.88; }
+
+    .demo-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      background-repeat: repeat;
+      background-position: 50% 50%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Cg transform='rotate(-28 200 130)' fill='rgba(24,32,27,0.055)' font-family='Helvetica,Arial,sans-serif' text-anchor='middle'%3E%3Ctext x='200' y='122' font-size='30' font-weight='700' letter-spacing='6'%3EDEMO%3C/text%3E%3Ctext x='200' y='146' font-size='10.5' letter-spacing='2.4'%3EDESIGN PREVIEW%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .demo-footer-notice {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle, #CBD6CE);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .demo-footer-notice strong {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .demo-print-specimen { display: none; }
+
+    /* ==========================================================================
+       [DEMO LAYER 2/4] — PREVIEW WATERMARK (PRINT)
+       ========================================================================== */
+    @media print {
+      .demo-banner {
+        display: block !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: none !important;
+        border-bottom: 1pt solid #000000 !important;
+      }
+
+      .demo-banner-inner { padding: 4pt 0 !important; font-size: 9pt !important; }
+      .demo-banner-tag { border-color: #000000 !important; color: #000000 !important; }
+      .demo-watermark { display: block !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Live region for discreet accessibility announcements (logo upload, copy, edit mode) -->
+  <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Hidden file inputs for local exact logo & clinic photo uploads -->
+  <input
+    type="file"
+    id="logo-upload-input"
+    accept="image/png,image/jpeg,image/svg+xml,image/webp"
+    class="sr-only"
+    aria-label="Upload exact Direction Physiotherapy logo image"
+  />
+  <input
+    type="file"
+    id="hero-photo-input"
+    accept="image/*"
+    class="sr-only"
+    aria-label="Upload clinic photo from directionphysio.com.au"
+  />
+  <input
+    type="file"
+    id="about-photo-input"
+    accept="image/*"
+    class="sr-only"
+    aria-label="Upload team or clinic photo from directionphysio.com.au"
+  />
+
+  <!-- ========================================================================
+       A) TOP UTILITY BAR
+       ======================================================================== -->
+  <!-- ======================================================================
+       [DEMO LAYER 3/4] — PREVIEW BANNER & WATERMARK
+       This page is a design demonstration prepared for Direction Physiotherapy
+       and is not a live site. Delete this block (and the other "[DEMO LAYER"
+       blocks) for production.
+       ====================================================================== -->
+  <div class="demo-banner" role="region" aria-label="Demo preview notice">
+    <div class="demo-banner-inner">
+      <span class="demo-banner-tag">Demo</span>
+      <span class="demo-banner-text">Design preview prepared for Direction Physiotherapy &mdash; not a live website.</span>
+      <span class="demo-banner-sub">Uses publicly listed information from the practice's current website.</span>
+    </div>
+  </div>
+  <div class="demo-watermark" aria-hidden="true"></div>
+
+  <div class="utility-bar" role="region" aria-label="Site controls">
+    <div class="container utility-bar-inner">
+      <div class="utility-domain">
+        <span class="utility-marker" aria-hidden="true"></span>
+        <span>directionphysio.com.au</span>
+      </div>
+
+      <div class="utility-actions">
+        <button type="button" id="upload-logo-btn" class="btn-utility">
+          Upload exact logo
+        </button>
+        <button type="button" id="reset-logo-btn" class="btn-utility" hidden>
+          Use vector logo
+        </button>
+        <span class="utility-divider" aria-hidden="true"></span>
+        <button
+          type="button"
+          id="edit-mode-toggle"
+          class="btn-utility"
+          aria-pressed="false"
+        >
+          Edit text slots
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle inline instructions shown only when Edit text slots mode is enabled -->
+  <div class="edit-banner" role="region" aria-label="Inline text editing toolbar">
+    <div class="container edit-banner-inner">
+      <p>
+        <strong>Edit mode active:</strong> Click any highlighted bracketed slot to paste verbatim text from directionphysio.com.au.
+      </p>
+      <div class="booking-url-control">
+        <label for="booking-url-input">Book Online link:</label>
+        <input
+          type="url"
+          id="booking-url-input"
+          placeholder="https://... (from site)"
+          aria-label="Set exact online booking URL from directionphysio.com.au"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       B) STICKY MINIMAL HEADER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="Direction Physiotherapy home">
+        <!-- Inline vector logo matching Direction Physiotherapy white & green directional sweep -->
+        <svg
+          id="header-svg-logo"
+          class="brand-logo-svg"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 364 62"
+          role="img"
+          aria-label="Direction Physiotherapy"
+        >
+          <title>Direction Physiotherapy</title>
+          <!-- Sweeping green directional arrow wrapping from above 'direction' around left and pointing right -->
+          <path
+            d="M160 22 C135 6 72 5 35 12 C12 16 4 24 6 34 C8 44 20 49 54 49 L282 49 L282 57 L308 45.5 L282 34 L282 42 L56 42 C24 42 14 38 13 31 C12 23 22 17 42 14 C78 9 134 10 160 22 Z"
+            fill="#2A8C4A"
+          />
+          <!-- Clean upright wordmark in deep charcoal ink -->
+          <text
+            x="44"
+            y="35"
+            font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+            font-size="25.5"
+            font-weight="400"
+            letter-spacing="-0.02em"
+            fill="#18201B"
+          >direction<tspan dx="12">physiotherapy</tspan></text>
+        </svg>
+        <img
+          id="header-img-logo"
+          class="brand-logo-img"
+          src="assets/logo.png"
+          alt="Direction Physiotherapy"
+        />
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary js-booking-link">Call to book</a>
+      </nav>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <span>Menu</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 4H14M2 8H14M2 12H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#services">Services</a></li>
+          <li><a class="mobile-nav-link" href="#about">About</a></li>
+          <li><a class="mobile-nav-link" href="#contact">Contact</a></li>
+          <li>
+            <a href="#contact" class="btn btn-primary js-booking-link" style="width: 100%;">
+              Call to book
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         C) HERO — ASYMMETRIC 12-COLUMN EDITORIAL GRID
+         ====================================================================== -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-rule-accent" aria-hidden="true"></div>
+          <h1 id="hero-heading" class="hero-heading">Direction Physiotherapy</h1>
+
+          <p class="hero-intro" data-editable="hero-intro">
+            Physiotherapy in Mildura since 2003, for acute, sub-acute and chronic conditions, pre and post-surgical rehabilitation, and sporting, musculoskeletal and spinal injuries. Available under WorkCover (all states), DVA, TAC and Medicare (EPC), as well as for private patients &mdash; no referral is needed for private patients. HICAPS available.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary js-booking-link">Call to book</a>
+            <a href="#contact" class="btn btn-secondary">Contact</a>
+          </div>
+
+          <div class="facts-strip" aria-label="Clinic summary details">
+            <div class="fact-cell">
+              <span class="fact-label">Phone</span>
+              <span class="fact-value" data-editable="hero-phone">(03) 5021 5569</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Address</span>
+              <span class="fact-value" data-editable="hero-address">183 Walnut Ave, Mildura VIC 3500</span>
+            </div>
+            <div class="fact-cell">
+              <span class="fact-label">Hours</span>
+              <span class="fact-value" data-editable="hero-hours">By appointment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="photo-mount">
+            <div id="hero-photo-frame" class="photo-frame photo-frame--hero">
+              <img
+                id="hero-photo-preview"
+                class="photo-preview-img"
+                alt="Direction Physiotherapy clinic"
+              />
+              <div class="photo-placeholder">
+                <span class="photo-ratio-tag">4 : 5 Frame</span>
+                <p class="photo-placeholder-text">
+                  Clinic photograph to be supplied
+                </p>
+              </div>
+            </div>
+            <figcaption class="photo-mount-bar">
+              <span class="photo-mount-caption" data-editable="hero-photo-caption">
+                Direction Physiotherapy, Mildura
+              </span>
+              <div class="photo-mount-controls">
+                <button
+                  type="button"
+                  id="hero-photo-upload-btn"
+                  class="btn-hairline-sm"
+                >
+                  Upload photo
+                </button>
+                <button
+                  type="button"
+                  id="hero-photo-remove-btn"
+                  class="btn-hairline-sm"
+                  hidden
+                >
+                  Remove
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D) SERVICES — RULED 2-COLUMN EDITORIAL LEDGER (01–06)
+         ====================================================================== -->
+    <section id="services" class="section-block" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-header-main">
+            <div class="section-eyebrow">01 / Services</div>
+            <h2 id="services-heading" class="section-title">Services</h2>
+          </div>
+        </div>
+
+        <div id="services-ledger" class="services-ledger">
+          <article class="service-row">
+            <span class="service-index">01</span>
+            <div class="service-body">
+              <div class="service-head-line">
+                <h3 class="service-name" data-editable="service-name-1">Manual physiotherapy</h3>
+                <button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>
+              </div>
+              <p class="service-desc" data-editable="service-desc-1">Hands-on treatment techniques used to restore movement, reduce pain and support recovery.</p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <span class="service-index">02</span>
+            <div class="service-body">
+              <div class="service-head-line">
+                <h3 class="service-name" data-editable="service-name-2">Therapeutic exercise prescription</h3>
+                <button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>
+              </div>
+              <p class="service-desc" data-editable="service-desc-2">Individual exercise programmes prescribed to build strength, mobility and confidence in movement.</p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <span class="service-index">03</span>
+            <div class="service-body">
+              <div class="service-head-line">
+                <h3 class="service-name" data-editable="service-name-3">Clinical Pilates &amp; core stabilisation</h3>
+                <button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>
+              </div>
+              <p class="service-desc" data-editable="service-desc-3">Targeted Pilates-based exercise for trunk control, stability and long-term management.</p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <span class="service-index">04</span>
+            <div class="service-body">
+              <div class="service-head-line">
+                <h3 class="service-name" data-editable="service-name-4">Hydrotherapy</h3>
+                <button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>
+              </div>
+              <p class="service-desc" data-editable="service-desc-4">Exercise-based treatment in water, for conditions that benefit from supported movement.</p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <span class="service-index">05</span>
+            <div class="service-body">
+              <div class="service-head-line">
+                <h3 class="service-name" data-editable="service-name-5">Sporting, musculoskeletal &amp; spinal injuries</h3>
+                <button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>
+              </div>
+              <p class="service-desc" data-editable="service-desc-5">Assessment and rehabilitation for sporting injuries, musculoskeletal pain and spinal conditions.</p>
+            </div>
+          </article>
+
+          <article class="service-row">
+            <span class="service-index">06</span>
+            <div class="service-body">
+              <div class="service-head-line">
+                <h3 class="service-name" data-editable="service-name-6">Pre and post-surgical rehabilitation</h3>
+                <button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>
+              </div>
+              <p class="service-desc" data-editable="service-desc-6">Rehabilitation before and after surgery to restore function and return to activity.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-edit-footer">
+          <button type="button" id="add-service-btn" class="btn btn-secondary">
+            + Add service row
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         E) ABOUT — ASYMMETRIC 2-COLUMN LAYOUT
+         ====================================================================== -->
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-header-main">
+            <div class="section-eyebrow">02 / About</div>
+            <h2 id="about-heading" class="section-title">About</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <figure class="photo-mount">
+            <div id="about-photo-frame" class="photo-frame photo-frame--about has-image">
+              <img
+                id="about-photo-preview"
+                class="photo-preview-img"
+                src="assets/headshot.png"
+                alt="Steven Wilmann, physiotherapist at Direction Physiotherapy"
+              />
+              <div class="photo-placeholder">
+                <span class="photo-ratio-tag">3 : 4 Frame</span>
+                <p class="photo-placeholder-text">
+                  Photograph to be supplied
+                </p>
+              </div>
+            </div>
+            <figcaption class="photo-mount-bar">
+              <span class="photo-mount-caption" data-editable="about-photo-caption">
+                Steven Wilmann, physiotherapist
+              </span>
+              <div class="photo-mount-controls">
+                <button
+                  type="button"
+                  id="about-photo-upload-btn"
+                  class="btn-hairline-sm"
+                >
+                  Upload photo
+                </button>
+                <button
+                  type="button"
+                  id="about-photo-remove-btn"
+                  class="btn-hairline-sm"
+                  hidden
+                >
+                  Remove
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+
+          <div class="about-copy-col">
+            <p class="about-lead" data-editable="about-lead">
+              Steven Wilmann has been providing physiotherapy in Mildura since 2003.
+            </p>
+            <p class="about-body" data-editable="about-body-1">
+              He has worked in private practice throughout that time, and holds qualifications in a number of manual and exercise physiotherapy techniques.
+            </p>
+            <p class="about-body" data-editable="about-body-2">
+              Steven maintains close involvement with a number of sporting and fitness clubs in the district.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         F) CONTACT & BOOKING — CLEAN 2-COLUMN RULED LAYOUT
+         ====================================================================== -->
+    <section id="contact" class="section-block" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header-grid">
+          <div class="section-header-main">
+            <div class="section-eyebrow">03 / Contact &amp; Booking</div>
+            <h2 id="contact-heading" class="section-title">Contact</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Clinic Details Table + Booking Link Box -->
+          <div>
+            <table class="details-table" aria-label="Clinic contact details">
+              <tbody>
+                <tr>
+                  <th scope="row">Address</th>
+                  <td id="detail-address" data-editable="contact-address">Better Health, 183 Walnut Ave, Mildura VIC 3500</td>
+                  <td class="copy-cell">
+                    <button
+                      type="button"
+                      class="btn-hairline-sm js-copy-btn"
+                      data-copy-target="detail-address"
+                      aria-label="Copy address"
+                    >
+                      Copy
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Phone</th>
+                  <td id="detail-phone" data-editable="contact-phone">(03) 5021 5569 &middot; Fax (03) 5023 3158</td>
+                  <td class="copy-cell">
+                    <button
+                      type="button"
+                      class="btn-hairline-sm js-copy-btn"
+                      data-copy-target="detail-phone"
+                      aria-label="Copy phone number"
+                    >
+                      Copy
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Email</th>
+                  <td id="detail-email" data-editable="contact-email">steven@directionphysio.com.au</td>
+                  <td class="copy-cell">
+                    <button
+                      type="button"
+                      class="btn-hairline-sm js-copy-btn"
+                      data-copy-target="detail-email"
+                      aria-label="Copy email address"
+                    >
+                      Copy
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Hours</th>
+                  <td id="detail-hours" data-editable="contact-hours">By appointment &mdash; call or email the clinic</td>
+                  <td class="copy-cell">
+                    <button
+                      type="button"
+                      class="btn-hairline-sm js-copy-btn"
+                      data-copy-target="detail-hours"
+                      aria-label="Copy opening hours"
+                    >
+                      Copy
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="booking-panel">
+              <h3 class="booking-panel-title">Booking</h3>
+              <p class="booking-panel-note" data-editable="booking-note">
+                Appointments are made by phone or email. Private patients do not need a doctor&rsquo;s referral, and HICAPS is available on site.
+              </p>
+              <div>
+                <a href="#enquiry-form" class="btn btn-primary js-booking-link">
+                  Call to book
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Simple Accessible Enquiry Form (No Prep Sheet) -->
+          <div class="enquiry-panel">
+            <h3 class="enquiry-heading">Send an enquiry</h3>
+            <form id="enquiry-form" class="form-stack" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="enquiry-name">Name</label>
+                <input
+                  type="text"
+                  id="enquiry-name"
+                  name="name"
+                  class="form-input"
+                  autocomplete="name"
+                  required
+                  aria-describedby="error-name"
+                />
+                <span id="error-name" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="enquiry-contact">Phone or Email</label>
+                <input
+                  type="text"
+                  id="enquiry-contact"
+                  name="contact"
+                  class="form-input"
+                  autocomplete="email"
+                  required
+                  aria-describedby="error-contact"
+                />
+                <span id="error-contact" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="enquiry-message">Message</label>
+                <textarea
+                  id="enquiry-message"
+                  name="message"
+                  class="form-textarea"
+                  required
+                  aria-describedby="error-message"
+                ></textarea>
+                <span id="error-message" class="field-error" role="alert"></span>
+              </div>
+
+              <div>
+                <button type="submit" class="btn btn-primary">
+                  Submit enquiry
+                </button>
+              </div>
+
+              <div
+                id="enquiry-confirmation"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <p class="form-status-title">Enquiry received</p>
+                <p id="enquiry-confirmation-text"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       G) MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a href="#top" class="brand-link" aria-label="Back to top — Direction Physiotherapy">
+          <svg
+            id="footer-svg-logo"
+            class="footer-logo-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 364 62"
+            role="img"
+            aria-label="Direction Physiotherapy"
+          >
+            <title>Direction Physiotherapy</title>
+            <path
+              d="M160 22 C135 6 72 5 35 12 C12 16 4 24 6 34 C8 44 20 49 54 49 L282 49 L282 57 L308 45.5 L282 34 L282 42 L56 42 C24 42 14 38 13 31 C12 23 22 17 42 14 C78 9 134 10 160 22 Z"
+              fill="#2A8C4A"
+            />
+            <text
+              x="44"
+              y="35"
+              font-family="'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="25.5"
+              font-weight="400"
+              letter-spacing="-0.02em"
+              fill="#18201B"
+            >direction<tspan dx="12">physiotherapy</tspan></text>
+          </svg>
+          <img
+            id="footer-img-logo"
+            class="footer-logo-img"
+            src="assets/logo.png"
+            alt="Direction Physiotherapy"
+          />
+        </a>
+
+        <div class="footer-meta-links">
+          <span class="footer-domain">directionphysio.com.au</span>
+          <button type="button" id="download-svg-btn" class="footer-download-link">
+            Download SVG
+          </button>
+        </div>
+      </div>
+
+      <!-- [DEMO LAYER 4/4] — remove for production -->
+      <p class="demo-footer-notice">
+        <strong>Demo preview.</strong> This page is a design demonstration prepared for Direction Physiotherapy. It is not operated by, endorsed by, or affiliated with the practice. The practice information shown is drawn from the practice's publicly listed website and is reproduced here only to show how the design would carry it.
+      </p>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="copyright-year">2026</span> Jenson Cremasco &middot; Design preview. Practice information remains Direction Physiotherapy&rsquo;s own.</span>
+        <span>directionphysio.com.au</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         UTILITIES: ACCESSIBLE ANNOUNCER & SAFE CLIPBOARD COPY
+         ---------------------------------------------------------------------- */
+      const liveAnnouncer = document.getElementById("live-announcer");
+
+      function announce(message) {
+        if (!liveAnnouncer) return;
+        liveAnnouncer.textContent = "";
+        window.setTimeout(function () {
+          liveAnnouncer.textContent = message;
+        }, 30);
+      }
+
+      /**
+       * Copies text reliably inside iframes using document.execCommand('copy').
+       */
+      function copyTextToClipboard(text) {
+        try {
+          const tempArea = document.createElement("textarea");
+          tempArea.value = text;
+          tempArea.setAttribute("readonly", "");
+          tempArea.style.position = "fixed";
+          tempArea.style.top = "-9999px";
+          tempArea.style.left = "-9999px";
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          tempArea.setSelectionRange(0, tempArea.value.length);
+          const succeeded = document.execCommand("copy");
+          document.body.removeChild(tempArea);
+          return succeeded;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      /* Keep footer copyright year current */
+      const yearEl = document.getElementById("copyright-year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      /* ----------------------------------------------------------------------
+         1. MOBILE MENU TOGGLE
+         ---------------------------------------------------------------------- */
+      const menuToggle = document.getElementById("mobile-menu-toggle");
+      const mobileNav = document.getElementById("mobile-nav-drawer");
+
+      function closeMobileMenu() {
+        if (!menuToggle || !mobileNav) return;
+        mobileNav.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = mobileNav.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        mobileNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeMobileMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && mobileNav.classList.contains("is-open")) {
+            closeMobileMenu();
+            menuToggle.focus();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         2. UPLOAD EXACT LOGO & DOWNLOAD VECTOR SVG
+         ---------------------------------------------------------------------- */
+      const logoUploadInput = document.getElementById("logo-upload-input");
+      const uploadLogoBtn = document.getElementById("upload-logo-btn");
+      const resetLogoBtn = document.getElementById("reset-logo-btn");
+      const headerSvgLogo = document.getElementById("header-svg-logo");
+      const headerImgLogo = document.getElementById("header-img-logo");
+      const footerSvgLogo = document.getElementById("footer-svg-logo");
+      const footerImgLogo = document.getElementById("footer-img-logo");
+
+      if (uploadLogoBtn && logoUploadInput) {
+        uploadLogoBtn.addEventListener("click", function () {
+          logoUploadInput.click();
+        });
+
+        logoUploadInput.addEventListener("change", function (event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = function (loadEvent) {
+            const dataUrl = loadEvent.target && loadEvent.target.result;
+            if (typeof dataUrl !== "string") return;
+
+            headerImgLogo.src = dataUrl;
+            footerImgLogo.src = dataUrl;
+            headerImgLogo.hidden = false;
+            footerImgLogo.hidden = false;
+            headerSvgLogo.style.display = "none";
+            footerSvgLogo.style.display = "none";
+            if (resetLogoBtn) resetLogoBtn.hidden = false;
+
+            announce("Custom logo applied to header and footer.");
+          };
+          reader.readAsDataURL(file);
+          logoUploadInput.value = "";
+        });
+      }
+
+      if (resetLogoBtn) {
+        resetLogoBtn.addEventListener("click", function () {
+          headerImgLogo.hidden = true;
+          footerImgLogo.hidden = true;
+          headerImgLogo.removeAttribute("src");
+          footerImgLogo.removeAttribute("src");
+          headerSvgLogo.style.display = "";
+          footerSvgLogo.style.display = "";
+          resetLogoBtn.hidden = true;
+          announce("Restored vector Direction Physiotherapy logo.");
+        });
+      }
+
+      /* Download SVG logo from footer */
+      const downloadSvgBtn = document.getElementById("download-svg-btn");
+      if (downloadSvgBtn && headerSvgLogo) {
+        downloadSvgBtn.addEventListener("click", function () {
+          try {
+            const clonedSvg = headerSvgLogo.cloneNode(true);
+            clonedSvg.removeAttribute("id");
+            clonedSvg.removeAttribute("class");
+            clonedSvg.removeAttribute("style");
+            clonedSvg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+            clonedSvg.setAttribute("width", "364");
+            clonedSvg.setAttribute("height", "62");
+
+            const serializer = new XMLSerializer();
+            const svgSource = '<?xml version="1.0" encoding="UTF-8"?>\n' + serializer.serializeToString(clonedSvg);
+            const blob = new Blob([svgSource], { type: "image/svg+xml;charset=utf-8" });
+            const objectUrl = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = "direction-physiotherapy-logo.svg";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            window.setTimeout(function () {
+              URL.revokeObjectURL(objectUrl);
+            }, 1000);
+
+            announce("Downloaded Direction Physiotherapy SVG logo.");
+          } catch (err) {
+            announce("Unable to download SVG logo in this browser.");
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. LOCAL PHOTO MOUNT UPLOADS (HERO 4:5 & ABOUT 3:4)
+         ---------------------------------------------------------------------- */
+      function bindPhotoMount(config) {
+        const input = document.getElementById(config.inputId);
+        const uploadBtn = document.getElementById(config.uploadBtnId);
+        const removeBtn = document.getElementById(config.removeBtnId);
+        const frame = document.getElementById(config.frameId);
+        const preview = document.getElementById(config.previewId);
+
+        if (!input || !uploadBtn || !frame || !preview) return;
+
+        uploadBtn.addEventListener("click", function () {
+          input.click();
+        });
+
+        input.addEventListener("change", function (event) {
+          const file = event.target.files && event.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = function (loadEvent) {
+            const dataUrl = loadEvent.target && loadEvent.target.result;
+            if (typeof dataUrl !== "string") return;
+
+            preview.src = dataUrl;
+            frame.classList.add("has-image");
+            uploadBtn.textContent = "Replace photo";
+            if (removeBtn) removeBtn.hidden = false;
+            announce(config.label + " uploaded.");
+          };
+          reader.readAsDataURL(file);
+          input.value = "";
+        });
+
+        if (removeBtn) {
+          removeBtn.addEventListener("click", function () {
+            preview.removeAttribute("src");
+            frame.classList.remove("has-image");
+            uploadBtn.textContent = "Upload photo";
+            removeBtn.hidden = true;
+            announce(config.label + " removed.");
+          });
+        }
+      }
+
+      bindPhotoMount({
+        inputId: "hero-photo-input",
+        uploadBtnId: "hero-photo-upload-btn",
+        removeBtnId: "hero-photo-remove-btn",
+        frameId: "hero-photo-frame",
+        previewId: "hero-photo-preview",
+        label: "Clinic photo"
+      });
+
+      bindPhotoMount({
+        inputId: "about-photo-input",
+        uploadBtnId: "about-photo-upload-btn",
+        removeBtnId: "about-photo-remove-btn",
+        frameId: "about-photo-frame",
+        previewId: "about-photo-preview",
+        label: "About photo"
+      });
+
+      /* ----------------------------------------------------------------------
+         4. EDIT TEXT SLOTS MODE & DYNAMIC SERVICE ROWS
+         ---------------------------------------------------------------------- */
+      const editToggleBtn = document.getElementById("edit-mode-toggle");
+      const servicesLedger = document.getElementById("services-ledger");
+      const addServiceBtn = document.getElementById("add-service-btn");
+      const bookingUrlInput = document.getElementById("booking-url-input");
+      let isEditing = false;
+
+      function applyEditableState() {
+        document.querySelectorAll("[data-editable]").forEach(function (el) {
+          el.setAttribute("contenteditable", isEditing ? "true" : "false");
+          if (isEditing) {
+            el.setAttribute("spellcheck", "true");
+          } else {
+            el.removeAttribute("spellcheck");
+          }
+        });
+      }
+
+      function renumberServices() {
+        if (!servicesLedger) return;
+        const rows = servicesLedger.querySelectorAll(".service-row");
+        rows.forEach(function (row, idx) {
+          const indexEl = row.querySelector(".service-index");
+          if (indexEl) {
+            indexEl.textContent = String(idx + 1).padStart(2, "0");
+          }
+        });
+      }
+
+      if (editToggleBtn) {
+        editToggleBtn.addEventListener("click", function () {
+          isEditing = !isEditing;
+          document.body.classList.toggle("is-editing", isEditing);
+          editToggleBtn.setAttribute("aria-pressed", String(isEditing));
+          editToggleBtn.textContent = isEditing ? "Done editing" : "Edit text slots";
+          applyEditableState();
+          announce(isEditing ? "Inline text editing enabled." : "Inline text editing disabled.");
+        });
+      }
+
+      /* Add / remove service ledger rows while editing */
+      if (addServiceBtn && servicesLedger) {
+        addServiceBtn.addEventListener("click", function () {
+          const nextNum = servicesLedger.querySelectorAll(".service-row").length + 1;
+          const formattedNum = String(nextNum).padStart(2, "0");
+
+          const article = document.createElement("article");
+          article.className = "service-row";
+          article.innerHTML =
+            '<span class="service-index">' + formattedNum + "</span>" +
+            '<div class="service-body">' +
+              '<div class="service-head-line">' +
+                '<h3 class="service-name" data-editable="service-name-' + nextNum + '" contenteditable="true">[Service name from site]</h3>' +
+                '<button type="button" class="btn-hairline-sm service-remove-btn" aria-label="Remove service row">Remove</button>' +
+              "</div>" +
+              '<p class="service-desc" data-editable="service-desc-' + nextNum + '" contenteditable="true">[Exact description from site]</p>' +
+            "</div>";
+
+          servicesLedger.appendChild(article);
+          renumberServices();
+          announce("Added service row " + formattedNum + ".");
+        });
+
+        servicesLedger.addEventListener("click", function (event) {
+          const removeBtn = event.target.closest(".service-remove-btn");
+          if (!removeBtn) return;
+          const row = removeBtn.closest(".service-row");
+          if (row && servicesLedger.querySelectorAll(".service-row").length > 1) {
+            row.remove();
+            renumberServices();
+            announce("Removed service row.");
+          }
+        });
+      }
+
+      /* Optional online booking URL override when pasted in edit mode */
+      if (bookingUrlInput) {
+        bookingUrlInput.addEventListener("input", function () {
+          const rawUrl = bookingUrlInput.value.trim();
+          const isValidHttp = /^https?:\/\//i.test(rawUrl);
+          document.querySelectorAll(".js-booking-link").forEach(function (link) {
+            if (isValidHttp) {
+              link.setAttribute("href", rawUrl);
+              link.setAttribute("target", "_blank");
+              link.setAttribute("rel", "noopener noreferrer");
+            } else {
+              link.setAttribute("href", "#contact");
+              link.removeAttribute("target");
+              link.removeAttribute("rel");
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         5. COPY BUTTONS IN CLINIC DETAILS TABLE
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll(".js-copy-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const targetId = button.getAttribute("data-copy-target");
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (!targetEl) return;
+
+          const textToCopy = targetEl.textContent.trim();
+          const ok = copyTextToClipboard(textToCopy);
+          const originalLabel = button.textContent;
+
+          button.textContent = ok ? "Copied" : "Failed";
+          announce(ok ? "Copied to clipboard." : "Could not copy text.");
+
+          window.setTimeout(function () {
+            button.textContent = originalLabel;
+          }, 1800);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. ACCESSIBLE ENQUIRY FORM VALIDATION (NO PREP SHEET)
+         ---------------------------------------------------------------------- */
+      const enquiryForm = document.getElementById("enquiry-form");
+      const nameInput = document.getElementById("enquiry-name");
+      const contactInput = document.getElementById("enquiry-contact");
+      const messageInput = document.getElementById("enquiry-message");
+      const confirmationBox = document.getElementById("enquiry-confirmation");
+      const confirmationText = document.getElementById("enquiry-confirmation-text");
+
+      function setFieldError(inputEl, errorId, message) {
+        const errorEl = document.getElementById(errorId);
+        if (message) {
+          inputEl.setAttribute("aria-invalid", "true");
+          if (errorEl) errorEl.textContent = message;
+        } else {
+          inputEl.removeAttribute("aria-invalid");
+          if (errorEl) errorEl.textContent = "";
+        }
+      }
+
+      function looksLikePhoneOrEmail(value) {
+        const trimmed = value.trim();
+        const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+        const digitsCount = trimmed.replace(/\D/g, "").length;
+        const isPhone = digitsCount >= 8 && /^[0-9+\s()\-]+$/.test(trimmed);
+        return isEmail || isPhone;
+      }
+
+      if (enquiryForm) {
+        [nameInput, contactInput, messageInput].forEach(function (field) {
+          if (!field) return;
+          field.addEventListener("input", function () {
+            const errId = field.getAttribute("aria-describedby");
+            if (errId && field.getAttribute("aria-invalid") === "true") {
+              setFieldError(field, errId, "");
+            }
+          });
+        });
+
+        enquiryForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const nameVal = nameInput.value.trim();
+          const contactVal = contactInput.value.trim();
+          const messageVal = messageInput.value.trim();
+
+          let firstInvalid = null;
+
+          if (!nameVal) {
+            setFieldError(nameInput, "error-name", "Please enter your name.");
+            firstInvalid = firstInvalid || nameInput;
+          } else {
+            setFieldError(nameInput, "error-name", "");
+          }
+
+          if (!contactVal) {
+            setFieldError(contactInput, "error-contact", "Please enter a phone number or email address.");
+            firstInvalid = firstInvalid || contactInput;
+          } else if (!looksLikePhoneOrEmail(contactVal)) {
+            setFieldError(contactInput, "error-contact", "Please enter a valid phone number or email address.");
+            firstInvalid = firstInvalid || contactInput;
+          } else {
+            setFieldError(contactInput, "error-contact", "");
+          }
+
+          if (!messageVal) {
+            setFieldError(messageInput, "error-message", "Please enter your message.");
+            firstInvalid = firstInvalid || messageInput;
+          } else {
+            setFieldError(messageInput, "error-message", "");
+          }
+
+          if (firstInvalid) {
+            confirmationBox.classList.remove("is-visible");
+            firstInvalid.focus();
+            return;
+          }
+
+          confirmationText.textContent =
+            "Thank you, " + nameVal + ". Your enquiry details (" + contactVal + ") have been validated in this preview.";
+          confirmationBox.classList.add("is-visible");
+          enquiryForm.reset();
+          announce("Enquiry submitted.");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
